@@ -6,6 +6,9 @@ include CHANGELOG.rst
 # Include SQLite database files (auto-updating data)
 recursive-include catalogmx/data *.sqlite3 *.db
 
+# SAT official XSLT stylesheets (cadena original CFDI / TFD)
+recursive-include catalogmx/data/sat/xslt *.xslt
+
 # Include type stubs
 include catalogmx/py.typed
 

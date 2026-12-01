@@ -265,6 +265,8 @@ jobs:
 
       - name: Python - Run tests with coverage
         working-directory: packages/python
+        env:
+          CATALOGMX_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           pytest tests/ --cov=catalogmx --cov-branch -q
 

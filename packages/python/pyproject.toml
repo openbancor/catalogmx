@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "catalogmx"
-version = "0.9.0"
+version = "0.10.0"
 description = "Enterprise Mexican library with validators, generators, calculators, CFDI tooling and official SAT/INEGI/SEPOMEX/Banxico/IFT/CNBV/CONAPO/IMSS catalogs"
 readme = {file = "README.md", content-type = "text/markdown"}
 requires-python = ">=3.10"
@@ -111,7 +111,8 @@ catalogmx = [
     "data/*.sqlite3",
     "data/*.db",
     "data/*.json",
-    "data/bootstrap/banxico/*.json"
+    "data/bootstrap/banxico/*.json",
+    "data/sat/xslt/**/*.xslt"
 ]
 
 [tool.black]

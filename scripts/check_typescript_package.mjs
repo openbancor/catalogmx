@@ -106,6 +106,39 @@ try {
     }),
   );
   const tarball = join(scratchDir, packResult[0].filename);
+
+  // The official SAT XSLT sheets (cadena original CFDI/TFD and complements) must
+  // ship in the tarball, identical in number to the canonical shared-data copy.
+  const satResources = "dist/shared-data/sat/xsd/resources/";
+  const packedPaths = packResult[0].files.map((file) => file.path);
+  const packedXslt = packedPaths.filter(
+    (path) => path.startsWith(satResources) && path.endsWith(".xslt"),
+  );
+  const sharedXslt = run(
+    "find",
+    [
+      join(repoRoot, "packages", "shared-data", "sat", "xsd", "resources"),
+      "-name",
+      "*.xslt",
+    ],
+    { capture: true },
+  )
+    .split("\n")
+    .filter(Boolean);
+  if (sharedXslt.length === 0 || packedXslt.length !== sharedXslt.length) {
+    throw new Error(
+      `npm package ships ${packedXslt.length} SAT .xslt sheets; shared-data has ${sharedXslt.length}`,
+    );
+  }
+  for (const required of [
+    "www.sat.gob.mx/sitio_internet/cfd/4/cadenaoriginal_4_0/cadenaoriginal_4_0.xslt",
+    "www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/cadenaoriginal_TFD_1_1.xslt",
+    "www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd",
+  ]) {
+    if (!packedPaths.includes(satResources + required)) {
+      throw new Error(`npm package is missing SAT resource ${required}`);
+    }
+  }
   const consumerDir = join(scratchDir, "consumer");
 
   run(
@@ -141,6 +174,14 @@ try {
       if (typeof value !== 'function') throw new Error('Missing CommonJS export: ' + name);
     }
     if (!catalogs.BankCatalog.isValidCode('002')) throw new Error('Missing Banxico bank 002');
+    const fs = require('fs');
+    const sheet = cfdi.xsltPath(cfdi.CADENA_ORIGINAL_CFDI['4.0']);
+    if (!sheet.includes('node_modules') || !fs.readFileSync(sheet, 'utf-8').includes('xsl:stylesheet')) {
+      throw new Error('Packaged CFDI 4.0 cadena original XSLT not resolved: ' + sheet);
+    }
+    if (!fs.existsSync(cfdi.xsltPath('http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/cadenaoriginal_TFD_1_1.xslt'))) {
+      throw new Error('Packaged TFD 1.1 XSLT not resolved');
+    }
     if (!catalogs.TipoRegimenCatalog.isValid('02')) throw new Error('Missing Nomina regimen 02');
     if (!catalogs.FormaPagoCatalog.isValid('03')) throw new Error('Missing CFDI payment form 03');
     if (!catalogs.EstadoCfdiCatalog.isValid('CMX')) throw new Error('Missing CFDI state CMX');

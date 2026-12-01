@@ -151,6 +151,7 @@ export 'src/catalogs/base_catalog.dart';
 
 export 'src/cfdi/cfdi_builder.dart';
 export 'src/cfdi/cfdi_resources.dart';
+export 'src/cfdi/sat_xslt.dart';
 export 'src/cfdi/cfdi_validation.dart';
 export 'src/cfdi/cfdi_signing.dart';
 export 'src/cfdi/cfdi_pac.dart';

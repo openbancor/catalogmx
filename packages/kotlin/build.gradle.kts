@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "com.openbancor"
-version = "0.9.0"
+version = "0.10.0"
 description = "Mexican financial and government catalog data library for Kotlin/JVM"
 
 repositories {
@@ -49,7 +49,20 @@ kotlin {
     }
 }
 
+// Official SAT XSLT sheets (cadena original CFDI/TFD and complements) ship inside
+// the JAR, copied from the canonical shared-data tree with their URL layout:
+// com/openbancor/catalogmx/sat/xslt/www.sat.gob.mx/...
+val satXsltSource = layout.projectDirectory.dir("../shared-data/sat/xsd/resources")
+
+tasks.processResources {
+    from(satXsltSource) {
+        include("**/*.xslt")
+        into("com/openbancor/catalogmx/sat/xslt")
+    }
+}
+
 tasks.test {
+    systemProperty("catalogmx.sharedResources", satXsltSource.asFile.absolutePath)
     useJUnitPlatform()
     finalizedBy(tasks.jacocoTestReport)
 }

@@ -24,6 +24,8 @@ jobs:
         pip install -e ".[dev]"
 
     - name: Run tests with coverage
+      env:
+        CATALOGMX_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         cd packages/python
         pytest tests/ --cov=catalogmx --cov-report=xml --cov-report=html --cov-report=term-missing --cov-branch

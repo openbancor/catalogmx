@@ -22,10 +22,15 @@ const runtimeSources = [
   'resico-tables.json',
 ];
 
+// JSON catalogs plus the official SAT XSLT/XSD sheets (sat/xsd/resources), which
+// getCfdiXsltPath/getCfdiXsdPath/xsltPath resolve from dist/shared-data.
+const runtimeExtensions = ['.json', '.xslt', '.xsd'];
+
 mkdirSync(destinationRoot, { recursive: true });
 for (const source of runtimeSources) {
   cpSync(resolve(sharedDataRoot, source), resolve(destinationRoot, source), {
     recursive: true,
-    filter: (path) => statSync(path).isDirectory() || path.endsWith('.json'),
+    filter: (path) =>
+      statSync(path).isDirectory() || runtimeExtensions.some((ext) => path.endsWith(ext)),
   });
 }

@@ -2,6 +2,14 @@
 
 All notable changes to the Dart/Flutter version of catalogmx will be documented in this file.
 
+## [0.10.0] - 2026-12-01
+
+### Added
+- `SatXslt`: the 72 official SAT XSLT stylesheets (CFDI 3.3/4.0 and TFD 1.0/1.1 cadena original plus complements) embedded in the package (`lib/src/cfdi/sat_xslt.generated.dart`, exact bytes), so they work on pure Dart, Flutter and web without `dart:io` or assets. API: `cadenaOriginalCfdi`, `cadenaOriginalTfd`, `paths`, `path(ref)`, `contains(ref)`, `load(ref)`, `loadBytes(ref)` and `resolveInclude(baseRef, href)`. `ref` accepts the official URL or the relative path and rejects `..`, `.`, empty segments and `\`. Pass `SatXslt.load(...)` to `CfdiValidation.generateCadenaOriginal`.
+
+### Changed
+- Version aligned to `0.10.0` across all packages; Python, TypeScript and Kotlin ship the same stylesheets with an equivalent API.
+
 ## [0.9.0] - 2026-11-08
 
 ### Changed
