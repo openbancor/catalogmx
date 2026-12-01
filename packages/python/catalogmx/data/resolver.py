@@ -59,6 +59,10 @@ def default_cache_root() -> Path:
     return Path.home() / ".cache" / "catalogmx"
 
 
+GITHUB_API_HOST = "api.github.com"
+GITHUB_TOKEN_ENV = "CATALOGMX_GITHUB_TOKEN"
+
+
 def _default_downloader(url: str) -> bytes:
     request = Request(
         url,
@@ -67,6 +71,12 @@ def _default_downloader(url: str) -> bytes:
             "User-Agent": "catalogmx-dataset-resolver",
         },
     )
+    # Anonymous GitHub API calls share a 60 requests/hour budget per IP (CI runners
+    # exhaust it). An explicit CATALOGMX_GITHUB_TOKEN authenticates release-metadata
+    # lookups; it is sent only to api.github.com over HTTPS and never on redirects.
+    token = os.getenv(GITHUB_TOKEN_ENV, "").strip()
+    if token and request.type == "https" and request.host == GITHUB_API_HOST:
+        request.add_unredirected_header("Authorization", f"Bearer {token}")
     with urlopen(request, timeout=30) as response:  # noqa: S310
         return response.read()
 

@@ -74,6 +74,10 @@ jobs:
         run: |
           ruff check catalogmx/
 
+      - name: Check packaged SAT XSLT copies (Python/Dart) match shared-data
+        run: |
+          python ../../scripts/sync_sat_xslt.py --check
+
       - name: Check format with black
         run: |
           black --check --diff catalogmx/
@@ -84,6 +88,9 @@ jobs:
         continue-on-error: true  # Don't fail on type errors yet
 
       - name: Run tests with pytest
+        env:
+          # Authenticated release-metadata lookups (anonymous api.github.com is 60 req/h per runner IP)
+          CATALOGMX_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           pytest tests/ -v --cov=catalogmx --cov-report=xml --cov-report=term-missing --cov-branch
 
