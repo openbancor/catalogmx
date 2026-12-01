@@ -4,6 +4,12 @@ Changelog
 
 .. note:: 0.9.0 changes the default data mode to ``offline`` (``CATALOGMX_DATA_MODE=fetch-missing`` restores the previous behaviour); see CHANGELOG.md.
 
+0.10.0 (2026-12-01)
+-----------------------------------------
+
+* Python: package the official SAT XSLT stylesheets (CFDI 3.3/4.0 and TFD 1.0/1.1
+  cadena original) and add ``catalogmx.sat_xslt``.
+
 0.9.0 (2026-11-08)
 -----------------------------------------
 

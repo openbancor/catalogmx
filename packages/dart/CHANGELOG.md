@@ -2,6 +2,11 @@
 
 All notable changes to the Dart/Flutter version of catalogmx will be documented in this file.
 
+## [0.10.0] - 2026-12-01
+
+### Changed
+- Version aligned to `0.10.0` across all packages (no Dart API changes; the release adds packaged SAT XSLT stylesheets to the Python package).
+
 ## [0.9.0] - 2026-11-08
 
 ### Changed

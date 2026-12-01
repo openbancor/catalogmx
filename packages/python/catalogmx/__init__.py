@@ -42,7 +42,7 @@ Usage:
     from catalogmx.catalogs.sepomex import CodigosPostales
 """
 
-__version__ = "0.9.0"
+__version__ = "0.10.0"
 
 # =============================================================================
 # Modern Helper Functions (recommended API)
