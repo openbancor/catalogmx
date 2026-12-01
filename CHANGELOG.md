@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Python: hojas XSLT oficiales del SAT empaquetadas en el wheel (`catalogmx/data/sat/xslt/`, 72 archivos con la estructura de su URL oficial) y módulo `catalogmx.sat_xslt` (`xslt_root()`, `xslt_path(ref)`, `CADENA_ORIGINAL_CFDI`, `CADENA_ORIGINAL_TFD`) para generar la cadena original de CFDI 3.3/4.0 y del TFD 1.0/1.1 sin red. Hasta 0.9.0 vivían solo en `packages/shared-data` y no llegaban al paquete publicado. La copia empaquetada es idéntica a `shared-data` (lo verifica `tests/test_sat_xslt.py`).
+
 ## [0.9.0] - 2026-11-08
 
 ### Cambiado

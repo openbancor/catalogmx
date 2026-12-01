@@ -111,7 +111,8 @@ catalogmx = [
     "data/*.sqlite3",
     "data/*.db",
     "data/*.json",
-    "data/bootstrap/banxico/*.json"
+    "data/bootstrap/banxico/*.json",
+    "data/sat/xslt/**/*.xslt"
 ]
 
 [tool.black]
