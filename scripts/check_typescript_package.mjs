@@ -130,6 +130,16 @@ try {
       `npm package ships ${packedXslt.length} SAT .xslt sheets; shared-data has ${sharedXslt.length}`,
     );
   }
+  const strayResources = packedPaths.filter(
+    (path) =>
+      (path.endsWith(".xslt") || path.endsWith(".xsd")) &&
+      !path.startsWith(satResources),
+  );
+  if (strayResources.length > 0) {
+    throw new Error(
+      `npm package ships SAT sheets outside ${satResources}: ${strayResources.slice(0, 5).join(", ")}`,
+    );
+  }
   for (const required of [
     "www.sat.gob.mx/sitio_internet/cfd/4/cadenaoriginal_4_0/cadenaoriginal_4_0.xslt",
     "www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/cadenaoriginal_TFD_1_1.xslt",

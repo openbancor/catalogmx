@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- TypeScript: el build copiaba también la copia parcial duplicada `sat/cfdi_4.0/xsd/**` (14 `.xslt` y 15 `.xsd` extra en catalogmx 0.10.0 de npm, ≈+10 MB desempaquetados). Ahora solo se copian `.xslt`/`.xsd` de `sat/xsd/resources`, y `scripts/check_typescript_package.mjs` falla si el tarball trae hojas SAT fuera de ese árbol.
+- Publicación Dart: `git archive --prefix=packages/dart/ HEAD packages/dart` anidaba `packages/dart/packages/dart/` en el artefacto verificado, así que pub.dev 0.9.0 y 0.10.0 incluyen un subárbol `packages/dart/` sobrante (sin `lib/`) y "Verify pub.dev publication" fallaba. El artefacto ya no usa `--prefix`.
+
 ## [0.10.0] - 2026-12-01
 
 ### Cambiado
