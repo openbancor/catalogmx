@@ -14,6 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Python: hojas XSLT oficiales del SAT empaquetadas en el wheel (`catalogmx/data/sat/xslt/`, 72 archivos con la estructura de su URL oficial) y módulo `catalogmx.sat_xslt` (`xslt_root()`, `xslt_path(ref)`, `CADENA_ORIGINAL_CFDI`, `CADENA_ORIGINAL_TFD`) para generar la cadena original de CFDI 3.3/4.0 y del TFD 1.0/1.1 sin red. Hasta 0.9.0 vivían solo en `packages/shared-data` y no llegaban al paquete publicado. La copia empaquetada es idéntica a `shared-data` (lo verifica `tests/test_sat_xslt.py`).
+- TypeScript: el paquete npm incluye las 72 hojas `.xslt` y los 80 `.xsd` oficiales en `dist/shared-data/sat/xsd/resources/` (antes `getCfdiXsltPath`/`getCfdiXsdPath` apuntaban a archivos que no se publicaban; +≈0.9 MB comprimidos). Nuevas `CADENA_ORIGINAL_CFDI`, `CADENA_ORIGINAL_TFD`, `xsltRoot()`, `xsltPath(ref)` y `satResourceRelativePath(ref)`; `getCfdiXsltPath`/`getCfdiXsdPath`/`satUrlToLocalPath` aceptan URL oficial o ruta relativa y rechazan `..`, `.`, segmentos vacíos y `\`. `scripts/check_typescript_package.mjs` verifica que el tarball de `npm pack` traiga todas las hojas.
+- Dart/Flutter: clase `SatXslt` (`cadenaOriginalCfdi`, `cadenaOriginalTfd`, `paths`, `path(ref)`, `contains(ref)`, `load(ref)`, `loadBytes(ref)`, `resolveInclude(base, href)`) con las 72 hojas embebidas en `lib/src/cfdi/sat_xslt.generated.dart` (base64, bytes exactos): funciona en Dart puro, Flutter y web sin `dart:io` ni assets. Úsala con `CfdiValidation.generateCadenaOriginal(xml, SatXslt.load(...), transformer: ...)`.
+- Kotlin/JVM: las 72 hojas van en el JAR (`com/openbancor/catalogmx/sat/xslt/www.sat.gob.mx/...`, copiadas de `shared-data` en `processResources`) y el objeto `SatXslt` (`CADENA_ORIGINAL_CFDI`, `CADENA_ORIGINAL_TFD`, `path`, `contains`, `url`, `openStream`, `load`, `loadBytes`, `source`). `SatXslt.source(ref)` lleva `systemId`, así que los `xsl:include` de la hoja 4.0 resuelven dentro del JAR sin red.
+- `scripts/sync_sat_xslt.py` regenera las copias de Python y Dart desde `packages/shared-data/sat/xsd/resources` (`--check` en CI).
+
+### Fixed
+- CI: las pruebas de Python consultaban `api.github.com` sin autenticar y agotaban el límite de 60 solicitudes/hora por IP del runner (fallos 403/429 intermitentes en 3.13/3.14). El resolver de datasets envía `CATALOGMX_GITHUB_TOKEN`, si se define, solo a `https://api.github.com` y nunca en redirecciones; los workflows lo fijan con `GITHUB_TOKEN`.
+- CI Kotlin: `settings.gradle.kts` añade Maven Central como respaldo del Gradle Plugin Portal para que una caída transitoria no rompa la resolución de plugins.
 
 ## [0.9.0] - 2026-11-08
 

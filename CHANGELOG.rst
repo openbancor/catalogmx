@@ -7,8 +7,14 @@ Changelog
 0.10.0 (2026-12-01)
 -----------------------------------------
 
-* Python: package the official SAT XSLT stylesheets (CFDI 3.3/4.0 and TFD 1.0/1.1
-  cadena original) and add ``catalogmx.sat_xslt``.
+* Ship the 72 official SAT XSLT stylesheets (CFDI 3.3/4.0 and TFD 1.0/1.1 cadena
+  original plus complements) in every package, with an equivalent API:
+  Python ``catalogmx.sat_xslt``; TypeScript ``xsltPath``/``CADENA_ORIGINAL_*`` (the
+  npm package now also ships the SAT ``.xsd`` files); Dart/Flutter ``SatXslt``
+  (embedded, works on web); Kotlin ``SatXslt`` (JAR resources).
+* ``scripts/sync_sat_xslt.py`` keeps the Python and Dart copies identical to shared-data.
+* CI: authenticate dataset release-metadata lookups with ``CATALOGMX_GITHUB_TOKEN``
+  and add a Maven Central fallback for Gradle plugins.
 
 0.9.0 (2026-11-08)
 -----------------------------------------
